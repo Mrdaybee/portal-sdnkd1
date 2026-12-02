@@ -189,6 +189,7 @@ html[data-theme="dark"] .hero-meta .divider {
 [data-cat="siswa"]{--c1:#0ea5e9;--c2:#3b82f6}
 [data-cat="soal"]{--c1:#f59e0b;--c2:#f97316}
 [data-cat="ijazah"]{--c1:#10b981;--c2:#06b6d4}
+[data-cat="rapor"]{--c1:#ec4899;--c2:#f43f5e}
 
 footer{border-top:1px solid var(--border);padding:28px 24px;text-align:center;font-size:.76rem;color:var(--muted);font-weight:500;line-height:1.7}
 footer strong{color:var(--text)}
@@ -291,12 +292,121 @@ footer strong{color:var(--text)}
     <div class="card-action">Buka Aplikasi <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
   </a>
 
+  <a href="#raporModal" onclick="openRaporModal(event)" class="card" data-cat="rapor" style="animation-delay:320ms">
+    <div class="card-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+    </div>
+    <h3>Aplikasi Rapor</h3>
+    <p>Pusat unduh dan rekap file Excel rapor siswa (Kelas 1 - 6 Semester Ganjil & Genap).</p>
+    <div class="card-action">Buka Daftar Rapor <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+  </a>
+
 </main>
 
 <footer>
   <strong>SD Negeri Kedung Dalam I</strong> · Kec. Mauk, Kab. Tangerang, Prov. Banten<br>
   &copy; 2026 Portal Terpadu. Hak Cipta Dilindungi.
 </footer>
+
+<script>
+  // Modal Rapor 12 File Excel (Kelas 1-6 Ganjil & Genap)
+  const raporFiles = [
+    { name: "Rapor Kelas 1 - Semester Ganjil", size: "1.2 MB", url: "https://raw.githubusercontent.com/Mrdaybee/portal-sdnkd1/main/RAPOR%20-%20KO%20KLS%201%20GANJIL%202025%20V.1%20SDN%20KEDUNG%20DL%20I.xlsx" },
+    { name: "Rapor Kelas 1 - Semester Genap", size: "1.2 MB", url: "https://raw.githubusercontent.com/Mrdaybee/portal-sdnkd1/main/RAPOR%20-%20KO%20KLS%201%20GENAP%202025%20V.5%20SDN%20KEDUNG%20DALAM%20I.xlsx" },
+    { name: "Rapor Kelas 2 - Semester Ganjil", size: "1.3 MB", url: "https://raw.githubusercontent.com/Mrdaybee/portal-sdnkd1/main/RAPOR%20-%20KO%20KLS%202%20GANJIL%202025%20V.1%20SDN%20KEDUNG%20DL%20I.xlsx" },
+    { name: "Rapor Kelas 2 - Semester Genap", size: "1.3 MB", url: "https://raw.githubusercontent.com/Mrdaybee/portal-sdnkd1/main/RAPOR%20-%20KO%20KLS%202%20GENAP%202025%20V.5%20SDN%20KEDUNG%20DALAM%20I.xlsx" },
+    { name: "Rapor Kelas 3 - Semester Ganjil", size: "1.4 MB", url: "https://raw.githubusercontent.com/Mrdaybee/portal-sdnkd1/main/RAPOR%20-%20KO%20KLS%203%20GANJIL%202025%20V.1%20SDN%20KEDUNG%20DL%20I.xlsx" },
+    { name: "Rapor Kelas 3 - Semester Genap", size: "1.4 MB", url: "https://raw.githubusercontent.com/Mrdaybee/portal-sdnkd1/main/RAPOR%20-%20KO%20KLS%203%20GENAP%202025%20V.5%20SDN%20KEDUNG%20DALAM%20I.xlsx" },
+    { name: "Rapor Kelas 4 - Semester Ganjil", size: "1.5 MB", url: "https://raw.githubusercontent.com/Mrdaybee/portal-sdnkd1/main/RAPOR%20-%20KO%20KLS%204%20GANJIL%202025%20V.1%20SDN%20KEDUNG%20DL%20I.xlsx" },
+    { name: "Rapor Kelas 4 - Semester Genap", size: "1.5 MB", url: "https://raw.githubusercontent.com/Mrdaybee/portal-sdnkd1/main/RAPOR%20-%20KO%20KLS%204%20GENAP%202025%20V.5%20SDN%20KEDUNG%20DALAM%20I.xlsx" },
+    { name: "Rapor Kelas 5 - Semester Ganjil", size: "1.6 MB", url: "https://raw.githubusercontent.com/Mrdaybee/portal-sdnkd1/main/RAPOR%20-%20KO%20KLS%205%20GANJIL%202025%20V.1%20SDN%20KEDUNG%20DL%20I.xlsx" },
+    { name: "Rapor Kelas 5 - Semester Genap", size: "1.6 MB", url: "https://raw.githubusercontent.com/Mrdaybee/portal-sdnkd1/main/RAPOR%20-%20KO%20KLS%205%20GENAP%202025%20V.5%20SDN%20KEDUNG%20DALAM%20I.xlsx" },
+    { name: "Rapor Kelas 6 - Semester Ganjil", size: "1.7 MB", url: "https://raw.githubusercontent.com/Mrdaybee/portal-sdnkd1/main/RAPOR%20-%20KO%20KLS%206%20GANJIL%202025%20V.1%20SDN%20KEDUNG%20DL%20I.xlsx" },
+    { name: "Rapor Kelas 6 - Semester Genap", size: "1.7 MB", url: "https://raw.githubusercontent.com/Mrdaybee/portal-sdnkd1/main/RAPOR%20-%20KO%20KLS%206%20GENAP%202025%20V.5%20SDN%20KEDUNG%20DALAM%20I.xlsx" }
+  ];
+
+  function openRaporModal(e) {
+    e.preventDefault();
+    let modal = document.getElementById('raporModalOverlay');
+    if(!modal) {
+      modal = document.createElement('div');
+      modal.id = 'raporModalOverlay';
+      modal.style.cssText = 'position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,0.6);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .3s ease';
+
+      let html = `
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:24px;width:100%;max-width:680px;max-height:85vh;display:flex;flex-direction:column;box-shadow:var(--shadow-hover);transform:scale(0.95);transition:transform .3s ease;overflow:hidden">
+          <div style="padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#ec4899,#f43f5e);color:#fff;display:grid;place-items:center">
+                <svg style="width:20px;height:20px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+              </div>
+              <div>
+                <h3 style="margin:0;font-size:1.1rem;font-weight:800;color:var(--text)">Aplikasi Rapor (Kelas 1 - 6 Ganjil & Genap)</h3>
+                <p style="margin:0;font-size:0.75rem;color:var(--muted)">Pilih file Excel semester Ganjil atau Genap untuk diunduh</p>
+              </div>
+            </div>
+            <button onclick="closeRaporModal()" style="background:none;border:none;cursor:pointer;color:var(--muted);padding:8px;border-radius:8px;display:grid;place-items:center;transition:background .2s" onmouseover="this.style.background='var(--surface-2)'" onmouseout="this.style.background='none'">
+              <svg style="width:20px;height:20px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          <div style="padding:20px 24px;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px">
+      `;
+
+      raporFiles.forEach((file, idx) => {
+        let isGenap = file.name.includes("Genap");
+        let badgeColor = isGenap ? "#3b82f6" : "#10b981";
+        let badgeBg = isGenap ? "rgba(59,130,246,0.1)" : "rgba(16,185,129,0.1)";
+        let smtText = isGenap ? "Genap" : "Ganjil";
+
+        html += `
+          <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:all .2s" onmouseover="this.style.borderColor='#ec4899'" onmouseout="this.style.borderColor='var(--border)'">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0">
+              <div style="width:32px;height:32px;border-radius:8px;background:${badgeBg};color:${badgeColor};display:grid;place-items:center;flex-shrink:0">
+                <svg style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </div>
+              <div style="min-width:0">
+                <div style="font-size:0.85rem;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${file.name}</div>
+                <div style="font-size:0.7rem;color:var(--muted)">Excel (.xlsx) • <span style="color:${badgeColor};font-weight:600">${smtText}</span></div>
+              </div>
+            </div>
+            <a href="${file.url}" target="_blank" rel="noopener noreferrer" style="background:#ec4899;color:#fff;padding:6px 12px;border-radius:8px;font-size:0.75rem;font-weight:700;text-decoration:none;white-space:nowrap;transition:opacity .2s" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">Unduh</a>
+          </div>
+        `;
+      });
+
+      html += `
+          </div>
+          <div style="padding:14px 24px;border-top:1px solid var(--border);background:var(--surface-2);display:flex;justify-content:flex-end">
+            <button onclick="closeRaporModal()" style="background:var(--surface);border:1px solid var(--border);color:var(--text);padding:8px 18px;border-radius:10px;font-size:0.8rem;font-weight:700;cursor:pointer">Tutup</button>
+          </div>
+        </div>
+      `;
+      modal.innerHTML = html;
+      document.body.appendChild(modal);
+      setTimeout(() => {
+        modal.style.opacity = '1';
+        modal.firstElementChild.style.transform = 'scale(1)';
+      }, 10);
+    } else {
+      modal.style.display = 'flex';
+      setTimeout(() => {
+        modal.style.opacity = '1';
+        modal.firstElementChild.style.transform = 'scale(1)';
+      }, 10);
+    }
+  }
+
+  function closeRaporModal() {
+    const modal = document.getElementById('raporModalOverlay');
+    if(modal) {
+      modal.style.opacity = '0';
+      modal.firstElementChild.style.transform = 'scale(0.95)';
+      setTimeout(() => {
+        modal.style.display = 'none';
+      }, 300);
+    }
+  }
+</script>
 
 <script>
 function applyThemeIcon(){
